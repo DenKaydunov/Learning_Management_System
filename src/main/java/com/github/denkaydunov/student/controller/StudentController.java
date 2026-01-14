@@ -2,6 +2,7 @@ package com.github.denkaydunov.student.controller;
 
 import com.github.denkaydunov.student.model.StudentDTO;
 import com.github.denkaydunov.student.service.StudentService;
+import jakarta.validation.Valid;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -18,19 +19,31 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/v1/students")
 @RequiredArgsConstructor
 public class StudentController {
-    private final StudentService service;
 
-    @GetMapping
-    public List<StudentDTO> getAll() { return service.findAll(); }
+  private final StudentService service;
 
-    @PostMapping
-    public StudentDTO create(@RequestBody StudentDTO dto) { return service.create(dto); }
+  @GetMapping
+  public List<StudentDTO> getAll() {
+    return service.findAll();
+  }
 
-    @PutMapping("/{id}")
-    public StudentDTO update(@PathVariable UUID id, @RequestBody StudentDTO dto) {
-        return service.update(id, dto);
-    }
+  @GetMapping("/{id}")
+  public StudentDTO getOne(@PathVariable UUID id) {
+    return service.findById(id);
+  }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable UUID id) { service.delete(id); }
+  @PostMapping
+  public StudentDTO create(@Valid @RequestBody StudentDTO dto) {
+    return service.create(dto);
+  }
+
+  @PutMapping("/{id}")
+  public StudentDTO update(@PathVariable UUID id, @RequestBody StudentDTO dto) {
+    return service.update(id, dto);
+  }
+
+  @DeleteMapping("/{id}")
+  public void delete(@PathVariable UUID id) {
+    service.delete(id);
+  }
 }

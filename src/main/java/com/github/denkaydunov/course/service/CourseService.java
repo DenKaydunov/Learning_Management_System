@@ -4,6 +4,7 @@ import com.github.denkaydunov.course.mapper.CourseMapper;
 import com.github.denkaydunov.course.model.Course;
 import com.github.denkaydunov.course.model.CourseDTO;
 import com.github.denkaydunov.course.repository.CourseRepository;
+import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -18,6 +19,12 @@ public class CourseService {
 
     public List<CourseDTO> findAll() {
         return repository.findAll().stream().map(mapper::toDto).toList();
+    }
+
+    public CourseDTO findById(UUID id) {
+      return repository.findById(id)
+              .map(mapper::toDto)
+              .orElseThrow(EntityNotFoundException::new);
     }
 
     public CourseDTO create(CourseDTO dto) {

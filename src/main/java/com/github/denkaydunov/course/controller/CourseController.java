@@ -2,6 +2,7 @@ package com.github.denkaydunov.course.controller;
 
 import com.github.denkaydunov.course.model.CourseDTO;
 import com.github.denkaydunov.course.service.CourseService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -19,8 +20,13 @@ public class CourseController {
         return service.findAll();
     }
 
+    @GetMapping("/{id}")
+    public CourseDTO getOne(@PathVariable UUID id) {
+      return service.findById(id);
+    }
+
     @PostMapping
-    public CourseDTO create(@RequestBody CourseDTO dto) {
+    public CourseDTO create(@Valid @RequestBody CourseDTO dto) {
         return service.create(dto);
     }
 

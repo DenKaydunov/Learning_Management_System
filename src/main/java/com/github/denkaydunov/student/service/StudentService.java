@@ -4,6 +4,7 @@ import com.github.denkaydunov.student.mapper.StudentMapper;
 import com.github.denkaydunov.student.model.Student;
 import com.github.denkaydunov.student.model.StudentDTO;
 import com.github.denkaydunov.student.repository.StudentRepository;
+import jakarta.persistence.EntityNotFoundException;
 import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
@@ -24,7 +25,7 @@ public class StudentService {
     public StudentDTO findById(UUID id) {
         return repository.findById(id)
                 .map(mapper::toDto)
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+                .orElseThrow(EntityNotFoundException::new);
     }
 
     public StudentDTO create(StudentDTO dto) {
