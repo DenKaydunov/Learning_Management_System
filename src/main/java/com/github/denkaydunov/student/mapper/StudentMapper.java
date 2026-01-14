@@ -12,6 +12,7 @@ public interface StudentMapper {
   StudentDTO toDto(Student student);
 
   @Mapping(target = "courses", ignore = true)
+  @Mapping(target = "id", ignore = true)
   Student toEntity(StudentDTO dto);
 
   @Mapping(target = "courses", ignore = true)
