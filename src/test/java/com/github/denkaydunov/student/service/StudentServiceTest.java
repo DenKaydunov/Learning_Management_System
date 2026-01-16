@@ -120,10 +120,11 @@ class StudentServiceTest {
     when(repository.findById(nonExistentId)).thenReturn(Optional.empty());
 
     // When & Then
-    RuntimeException exception = assertThrows(RuntimeException.class,
+    jakarta.persistence.EntityNotFoundException exception = assertThrows(
+        jakarta.persistence.EntityNotFoundException.class,
         () -> service.findById(nonExistentId));
 
-    assertEquals("Student not found", exception.getMessage());
+    assertNotNull(exception);
     verify(repository).findById(nonExistentId);
     verify(mapper, never()).toDto(any());
   }

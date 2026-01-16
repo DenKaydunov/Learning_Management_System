@@ -1,7 +1,9 @@
 package com.github.denkaydunov.course.controller;
 
 import com.github.denkaydunov.course.model.CourseDTO;
+import com.github.denkaydunov.course.model.LessonDTO;
 import com.github.denkaydunov.course.service.CourseService;
+import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -13,30 +15,39 @@ import java.util.UUID;
 @RequestMapping("/api/courses")
 @RequiredArgsConstructor
 public class CourseController {
-    private final CourseService service;
+    private final CourseService courseService;
+
+  @PostMapping("/{id}/lessons")
+  @Operation(summary = "Add a new lesson to a specific course")
+  public CourseDTO addLesson(
+      @PathVariable UUID id,
+      @Valid @RequestBody LessonDTO lessonDto) {
+    return courseService.addLesson(id, lessonDto);
+  }
+
 
     @GetMapping
     public List<CourseDTO> getAll() {
-        return service.findAll();
+        return courseService.findAll();
     }
 
     @GetMapping("/{id}")
-    public CourseDTO getOne(@PathVariable UUID id) {
-      return service.findById(id);
+    public CourseDTO get(@PathVariable UUID id) {
+      return courseService.findById(id);
     }
 
     @PostMapping
     public CourseDTO create(@Valid @RequestBody CourseDTO dto) {
-        return service.create(dto);
+        return courseService.create(dto);
     }
 
     @PutMapping("/{id}")
     public CourseDTO update(@PathVariable UUID id, @RequestBody CourseDTO dto) {
-        return service.update(id, dto);
+        return courseService.update(id, dto);
     }
 
     @DeleteMapping("/{id}")
     public void delete(@PathVariable UUID id) {
-        service.delete(id);
+        courseService.delete(id);
     }
 }

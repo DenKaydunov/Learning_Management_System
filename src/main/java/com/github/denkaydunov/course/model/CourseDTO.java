@@ -1,5 +1,6 @@
 package com.github.denkaydunov.course.model;
 
+import java.util.List;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -33,4 +34,6 @@ public class CourseDTO {
 
   @PositiveOrZero(message = "Coins paid cannot be negative")
   private BigDecimal coinsPaid;
+
+  private List<LessonDTO> lessons;
 }
