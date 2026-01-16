@@ -12,6 +12,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @Slf4j
@@ -20,8 +21,9 @@ public class CourseJobService {
 
     private final CourseRepository courseRepository;
     private final CourseMapper courseMapper;
+    private final EmailService emailService;
 
-    @Scheduled(cron = "0 3 23 * * *")
+    @Scheduled(cron = "0 32 23 * * *")
     public List<CourseDTO> collectCoursesStartingTomorrow() {
         // Вычисляем начало и конец завтрашнего дня
         LocalDate tomorrow = LocalDate.now().plusDays(1);
@@ -42,4 +44,20 @@ public class CourseJobService {
             .map(courseMapper::toDto)
             .toList();
     }
+
+  @Scheduled(cron = "0 32 23 * * *")
+  @Transactional(readOnly = true)
+  public void collectAndNotify() {
+    LocalDate tomorrow = LocalDate.now().plusDays(1);
+    List<Course> courses = courseRepository.findAllByStartDateBetween(
+        tomorrow.atStartOfDay(),
+        tomorrow.atTime(LocalTime.MAX)
+    );
+
+    for (Course course : courses) {
+      course.getStudents().forEach(student ->
+          emailService.sendEmail(student.getEmail(), course.getTitle())
+      );
+    }
+  }
 }
