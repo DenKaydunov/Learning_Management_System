@@ -2,6 +2,7 @@ package com.github.denkaydunov.course.controller;
 
 import com.github.denkaydunov.course.model.CourseDTO;
 import com.github.denkaydunov.course.model.LessonDTO;
+import com.github.denkaydunov.course.service.CourseJobService;
 import com.github.denkaydunov.course.service.CourseService;
 import io.swagger.v3.oas.annotations.Operation;
 import jakarta.validation.Valid;
@@ -15,7 +16,9 @@ import java.util.UUID;
 @RequestMapping("/api/courses")
 @RequiredArgsConstructor
 public class CourseController {
-    private final CourseService courseService;
+
+  private final CourseService courseService;
+  private final CourseJobService courseJobService;
 
   @PostMapping("/{id}/lessons")
   @Operation(summary = "Add a new lesson to a specific course")
@@ -25,29 +28,33 @@ public class CourseController {
     return courseService.addLesson(id, lessonDto);
   }
 
+  @GetMapping
+  public List<CourseDTO> getAll() {
+    return courseService.findAll();
+  }
 
-    @GetMapping
-    public List<CourseDTO> getAll() {
-        return courseService.findAll();
-    }
+  @GetMapping("/{id}")
+  public CourseDTO get(@PathVariable UUID id) {
+    return courseService.findById(id);
+  }
 
-    @GetMapping("/{id}")
-    public CourseDTO get(@PathVariable UUID id) {
-      return courseService.findById(id);
-    }
+  @PostMapping
+  public CourseDTO create(@Valid @RequestBody CourseDTO dto) {
+    return courseService.create(dto);
+  }
 
-    @PostMapping
-    public CourseDTO create(@Valid @RequestBody CourseDTO dto) {
-        return courseService.create(dto);
-    }
+  @PutMapping("/{id}")
+  public CourseDTO update(@PathVariable UUID id, @RequestBody CourseDTO dto) {
+    return courseService.update(id, dto);
+  }
 
-    @PutMapping("/{id}")
-    public CourseDTO update(@PathVariable UUID id, @RequestBody CourseDTO dto) {
-        return courseService.update(id, dto);
-    }
+  @DeleteMapping("/{id}")
+  public void delete(@PathVariable UUID id) {
+    courseService.delete(id);
+  }
 
-    @DeleteMapping("/{id}")
-    public void delete(@PathVariable UUID id) {
-        courseService.delete(id);
-    }
+  @GetMapping("/tomorrow")
+  public List<CourseDTO> findAll() {
+    return courseJobService.collectCoursesStartingTomorrow();
+  }
 }
