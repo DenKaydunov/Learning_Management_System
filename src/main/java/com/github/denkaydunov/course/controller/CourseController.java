@@ -54,7 +54,12 @@ public class CourseController {
   }
 
   @GetMapping("/tomorrow")
-  public List<CourseDTO> findAll() {
+  public List<CourseDTO> collectNextCourses() {
     return courseJobService.collectCoursesStartingTomorrow();
+  }
+
+  @GetMapping("/notify")
+  public void sendEmails() {
+    courseJobService.collectAndNotify();
   }
 }

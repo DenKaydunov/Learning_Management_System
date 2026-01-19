@@ -45,7 +45,6 @@ public class CourseJobService {
             .toList();
     }
 
-  @Scheduled(cron = "0 32 23 * * *")
   @Transactional(readOnly = true)
   public void collectAndNotify() {
     LocalDate tomorrow = LocalDate.now().plusDays(1);
