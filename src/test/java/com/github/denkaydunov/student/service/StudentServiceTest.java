@@ -12,7 +12,7 @@ import static org.mockito.Mockito.when;
 
 import com.github.denkaydunov.student.mapper.StudentMapper;
 import com.github.denkaydunov.student.model.Student;
-import com.github.denkaydunov.student.model.StudentDTO;
+import com.github.denkaydunov.student.model.StudentDto;
 import com.github.denkaydunov.student.repository.StudentRepository;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -39,7 +39,7 @@ class StudentServiceTest {
   private StudentService service;
 
   private Student student;
-  private StudentDTO studentDTO;
+  private StudentDto studentDTO;
   private UUID studentId;
 
   @BeforeEach
@@ -54,7 +54,7 @@ class StudentServiceTest {
         .coins(new BigDecimal("100.00"))
         .build();
 
-    studentDTO = StudentDTO.builder()
+    studentDTO = StudentDto.builder()
         .id(studentId)
         .firstName("John")
         .lastName("Doe")
@@ -72,7 +72,7 @@ class StudentServiceTest {
     when(mapper.toDto(student)).thenReturn(studentDTO);
 
     // When
-    List<StudentDTO> result = service.findAll();
+    List<StudentDto> result = service.findAll();
 
     // Then
     assertNotNull(result);
@@ -88,7 +88,7 @@ class StudentServiceTest {
     when(repository.findAll()).thenReturn(List.of());
 
     // When
-    List<StudentDTO> result = service.findAll();
+    List<StudentDto> result = service.findAll();
 
     // Then
     assertNotNull(result);
@@ -104,7 +104,7 @@ class StudentServiceTest {
     when(mapper.toDto(student)).thenReturn(studentDTO);
 
     // When
-    StudentDTO result = service.findById(studentId);
+    StudentDto result = service.findById(studentId);
 
     // Then
     assertNotNull(result);
@@ -132,7 +132,7 @@ class StudentServiceTest {
   @Test
   void create_ShouldSaveAndReturnStudent() {
     // Given
-    StudentDTO inputDTO = StudentDTO.builder()
+    StudentDto inputDTO = StudentDto.builder()
         .firstName("Jane")
         .lastName("Smith")
         .email("jane.smith@example.com")
@@ -149,7 +149,7 @@ class StudentServiceTest {
         .coins(new BigDecimal("200.00"))
         .build();
 
-    StudentDTO savedDTO = StudentDTO.builder()
+    StudentDto savedDTO = StudentDto.builder()
         .id(studentId)
         .firstName("Jane")
         .lastName("Smith")
@@ -163,7 +163,7 @@ class StudentServiceTest {
     when(mapper.toDto(savedStudent)).thenReturn(savedDTO);
 
     // When
-    StudentDTO result = service.create(inputDTO);
+    StudentDto result = service.create(inputDTO);
 
     // Then
     assertNotNull(result);
@@ -176,7 +176,7 @@ class StudentServiceTest {
   @Test
   void update_WhenStudentExists_ShouldUpdateAndReturnStudent() {
     // Given
-    StudentDTO updateDTO = StudentDTO.builder()
+    StudentDto updateDTO = StudentDto.builder()
         .firstName("Updated")
         .lastName("Name")
         .email("updated@example.com")
@@ -193,7 +193,7 @@ class StudentServiceTest {
         .coins(new BigDecimal("150.00"))
         .build();
 
-    StudentDTO updatedDTO = StudentDTO.builder()
+    StudentDto updatedDTO = StudentDto.builder()
         .id(studentId)
         .firstName("Updated")
         .lastName("Name")
@@ -207,7 +207,7 @@ class StudentServiceTest {
     when(mapper.toDto(updatedStudent)).thenReturn(updatedDTO);
 
     // When
-    StudentDTO result = service.update(studentId, updateDTO);
+    StudentDto result = service.update(studentId, updateDTO);
 
     // Then
     assertNotNull(result);

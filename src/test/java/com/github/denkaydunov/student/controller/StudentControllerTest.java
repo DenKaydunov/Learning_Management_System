@@ -15,7 +15,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.github.denkaydunov.student.model.StudentDTO;
+import com.github.denkaydunov.student.model.StudentDto;
 import com.github.denkaydunov.student.service.StudentService;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -41,13 +41,13 @@ class StudentControllerTest {
     @MockitoBean
     private StudentService service;
 
-    private StudentDTO studentDTO;
+    private StudentDto studentDTO;
     private UUID studentId;
 
     @BeforeEach
     void setUp() {
         studentId = UUID.randomUUID();
-        studentDTO = StudentDTO.builder()
+        studentDTO = StudentDto.builder()
                 .id(studentId)
                 .firstName("John")
                 .lastName("Doe")
@@ -60,7 +60,7 @@ class StudentControllerTest {
     @Test
     void getAll_ShouldReturnListOfStudents() throws Exception {
         // Given
-        List<StudentDTO> students = List.of(studentDTO);
+        List<StudentDto> students = List.of(studentDTO);
         when(service.findAll()).thenReturn(students);
 
         // When & Then
@@ -95,7 +95,7 @@ class StudentControllerTest {
     @Test
     void create_WithValidData_ShouldReturnCreatedStudent() throws Exception {
         // Given
-        StudentDTO inputDTO = StudentDTO.builder()
+        StudentDto inputDTO = StudentDto.builder()
                 .firstName("Jane")
                 .lastName("Smith")
                 .email("jane.smith@example.com")
@@ -103,7 +103,7 @@ class StudentControllerTest {
                 .coins(new BigDecimal("200.00"))
                 .build();
 
-        StudentDTO createdDTO = StudentDTO.builder()
+        StudentDto createdDTO = StudentDto.builder()
                 .id(studentId)
                 .firstName("Jane")
                 .lastName("Smith")
@@ -112,7 +112,7 @@ class StudentControllerTest {
                 .coins(new BigDecimal("200.00"))
                 .build();
 
-        when(service.create(any(StudentDTO.class))).thenReturn(createdDTO);
+        when(service.create(any(StudentDto.class))).thenReturn(createdDTO);
 
         // When & Then
         mockMvc.perform(post("/api/v1/students")
@@ -126,13 +126,13 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.email").value("jane.smith@example.com"))
                 .andExpect(jsonPath("$.coins").value(200.00));
 
-        verify(service).create(any(StudentDTO.class));
+        verify(service).create(any(StudentDto.class));
     }
 
     @Test
     void create_WithInvalidData_ShouldReturnBadRequest() throws Exception {
         // Given
-        StudentDTO invalidDTO = StudentDTO.builder()
+        StudentDto invalidDTO = StudentDto.builder()
                 .firstName("") // Invalid: blank first name
                 .lastName("") // Invalid: blank last name
                 .email("invalid-email") // Invalid: not a valid email
@@ -152,7 +152,7 @@ class StudentControllerTest {
     @Test
     void update_WithValidData_ShouldReturnUpdatedStudent() throws Exception {
         // Given
-        StudentDTO updateDTO = StudentDTO.builder()
+        StudentDto updateDTO = StudentDto.builder()
                 .firstName("Updated")
                 .lastName("Name")
                 .email("updated@example.com")
@@ -160,7 +160,7 @@ class StudentControllerTest {
                 .coins(new BigDecimal("150.00"))
                 .build();
 
-        StudentDTO updatedDTO = StudentDTO.builder()
+        StudentDto updatedDTO = StudentDto.builder()
                 .id(studentId)
                 .firstName("Updated")
                 .lastName("Name")
@@ -169,7 +169,7 @@ class StudentControllerTest {
                 .coins(new BigDecimal("150.00"))
                 .build();
 
-        when(service.update(eq(studentId), any(StudentDTO.class))).thenReturn(updatedDTO);
+        when(service.update(eq(studentId), any(StudentDto.class))).thenReturn(updatedDTO);
 
         // When & Then
         mockMvc.perform(put("/api/v1/students/{id}", studentId)
@@ -183,7 +183,7 @@ class StudentControllerTest {
                 .andExpect(jsonPath("$.email").value("updated@example.com"))
                 .andExpect(jsonPath("$.coins").value(150.00));
 
-        verify(service).update(eq(studentId), any(StudentDTO.class));
+        verify(service).update(eq(studentId), any(StudentDto.class));
     }
 
     @Test

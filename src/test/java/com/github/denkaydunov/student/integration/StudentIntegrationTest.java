@@ -2,7 +2,7 @@ package com.github.denkaydunov.student.integration;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.github.denkaydunov.LearningManagementSystemApplication;
-import com.github.denkaydunov.student.model.StudentDTO;
+import com.github.denkaydunov.student.model.StudentDto;
 import com.github.denkaydunov.student.repository.StudentRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -37,12 +37,12 @@ class StudentIntegrationTest {
     @Autowired
     private StudentRepository studentRepository;
 
-    private StudentDTO studentDTO;
+    private StudentDto studentDTO;
 
     @BeforeEach
     void setUp() {
         studentRepository.deleteAll();
-        studentDTO = StudentDTO.builder()
+        studentDTO = StudentDto.builder()
                 .firstName("John")
                 .lastName("Doe")
                 .email("john.doe@example.com")
@@ -68,7 +68,7 @@ class StudentIntegrationTest {
                 .getResponse()
                 .getContentAsString();
 
-        StudentDTO createdStudent = objectMapper.readValue(response, StudentDTO.class);
+        StudentDto createdStudent = objectMapper.readValue(response, StudentDto.class);
 
         // Then
         assertNotNull(createdStudent.getId());
@@ -79,7 +79,7 @@ class StudentIntegrationTest {
     @Test
     void getAllStudents_ShouldReturnAllStudents() throws Exception {
         // Given
-        StudentDTO student1 = StudentDTO.builder()
+        StudentDto student1 = StudentDto.builder()
                 .firstName("John")
                 .lastName("Doe")
                 .email("john@example.com")
@@ -87,7 +87,7 @@ class StudentIntegrationTest {
                 .coins(new BigDecimal("100.00"))
                 .build();
 
-        StudentDTO student2 = StudentDTO.builder()
+        StudentDto student2 = StudentDto.builder()
                 .firstName("Jane")
                 .lastName("Smith")
                 .email("jane@example.com")
@@ -121,11 +121,11 @@ class StudentIntegrationTest {
                 .getResponse()
                 .getContentAsString();
 
-        StudentDTO createdStudent = objectMapper.readValue(createResponse, StudentDTO.class);
+        StudentDto createdStudent = objectMapper.readValue(createResponse, StudentDto.class);
         UUID studentId = createdStudent.getId();
 
         // When - Update the student
-        StudentDTO updateDTO = StudentDTO.builder()
+        StudentDto updateDTO = StudentDto.builder()
                 .firstName("Updated")
                 .lastName("Name")
                 .email("updated@example.com")
@@ -154,7 +154,7 @@ class StudentIntegrationTest {
     void updateStudent_WhenStudentNotFound_ShouldReturnError() throws Exception {
         // Given
         UUID nonExistentId = UUID.randomUUID();
-        StudentDTO updateDTO = StudentDTO.builder()
+        StudentDto updateDTO = StudentDto.builder()
                 .firstName("Updated")
                 .lastName("Name")
                 .email("updated@example.com")
@@ -180,7 +180,7 @@ class StudentIntegrationTest {
                 .getResponse()
                 .getContentAsString();
 
-        StudentDTO createdStudent = objectMapper.readValue(createResponse, StudentDTO.class);
+        StudentDto createdStudent = objectMapper.readValue(createResponse, StudentDto.class);
         UUID studentId = createdStudent.getId();
         assertEquals(1, studentRepository.count());
 
@@ -196,7 +196,7 @@ class StudentIntegrationTest {
     @Test
     void createStudent_WithInvalidData_ShouldReturnBadRequest() throws Exception {
         // Given
-        StudentDTO invalidDTO = StudentDTO.builder()
+        StudentDto invalidDTO = StudentDto.builder()
                 .firstName("") // Invalid: blank first name
                 .lastName("") // Invalid: blank last name
                 .email("invalid-email") // Invalid: not a valid email

@@ -56,6 +56,7 @@ INSERT INTO lessons (id, title, duration, course_id)
 SELECT gen_random_uuid(), 'Introduction to Java', 45, id
 FROM courses
 WHERE title = 'Java Developer';
+
 INSERT INTO lessons (id, title, duration, course_id)
 SELECT gen_random_uuid(), 'Syntax and Loops', 60, id
 FROM courses
@@ -68,11 +69,11 @@ WHERE title = 'Java Developer';
 INSERT INTO lessons (id, title, duration, course_id)
 SELECT gen_random_uuid(), 'Python Setup', 30, id
 FROM courses
-WHERE title = 'Python for Data Science';
+WHERE title = 'SQL Fundamentals';
 INSERT INTO lessons (id, title, duration, course_id)
 SELECT gen_random_uuid(), 'Pandas Library', 120, id
 FROM courses
-WHERE title = 'Python for Data Science';
+WHERE title = 'SQL Fundamentals';
 
 INSERT INTO lessons (id, title, duration, course_id)
 SELECT gen_random_uuid(), 'REST API', 60, id

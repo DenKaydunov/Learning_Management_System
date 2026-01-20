@@ -14,6 +14,7 @@ import org.mapstruct.ReportingPolicy;
 )
 public interface CourseMapper {
 
+
   CourseDTO toDto(Course course);
 
   @Mapping(target = "id", ignore = true)

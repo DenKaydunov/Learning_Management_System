@@ -11,10 +11,10 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface CourseRepository extends JpaRepository<Course, UUID> {
 
-  @EntityGraph(attributePaths = {"lessons"})
+  @EntityGraph(attributePaths = {"lessons", "students"})
   List<Course> findAll();
 
-  @EntityGraph(attributePaths = {"lessons"})
+  @EntityGraph(attributePaths = {"lessons", "students"})
   Optional<Course> findById(UUID id);
 
   @EntityGraph(attributePaths = {"lessons"})

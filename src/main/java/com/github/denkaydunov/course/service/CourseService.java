@@ -28,10 +28,15 @@ public class CourseService {
     return courseRepository.findAll().stream().map(courseMapper::toDto).toList();
   }
 
-  public CourseDTO findById(UUID id) {
+  public CourseDTO findCourseDtoById(UUID id) {
     return courseRepository.findById(id)
         .map(courseMapper::toDto)
         .orElseThrow(EntityNotFoundException::new);
+  }
+
+  public Course findCourseById(UUID id) {
+    return courseRepository.findById(id)
+        .orElseThrow(() -> new EntityNotFoundException("Course not found with id: " + id));
   }
 
   public CourseDTO create(CourseDTO dto) {
@@ -63,10 +68,5 @@ public class CourseService {
     course.getLessons().add(lesson);
     courseRepository.save(course);
     return courseMapper.toDto(course);
-  }
-
-  public Course findCourseById(UUID id) {
-    return courseRepository.findById(id)
-        .orElseThrow(() -> new EntityNotFoundException("Course not found with id: " + id));
   }
 }

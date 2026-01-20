@@ -17,21 +17,23 @@ import java.util.UUID;
 @Builder
 public class Student {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-    private UUID id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.UUID)
+  private UUID id;
 
-    private String firstName;
-    private String lastName;
-    private String email;
-    private LocalDate dateOfBirth;
-    private BigDecimal coins;
+  private String firstName;
+  private String lastName;
 
-    @ManyToMany
-    @JoinTable(
-        name = "student_courses",
-        joinColumns = @JoinColumn(name = "student_id"),
-        inverseJoinColumns = @JoinColumn(name = "course_id")
-    )
-    private Set<Course> courses;
+  @Column(nullable = false, unique = true)
+  private String email;
+  private LocalDate dateOfBirth;
+  private BigDecimal coins;
+
+  @ManyToMany
+  @JoinTable(
+      name = "student_courses",
+      joinColumns = @JoinColumn(name = "student_id"),
+      inverseJoinColumns = @JoinColumn(name = "course_id")
+  )
+  private Set<Course> courses;
 }

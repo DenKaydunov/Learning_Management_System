@@ -1,5 +1,6 @@
 package com.github.denkaydunov;
 
+import com.github.denkaydunov.exception.LmsException;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
@@ -43,19 +44,23 @@ public class GlobalExceptionHandler {
     return problemDetail;
   }
 
-  /**
-   * Handles cases where a requested database entity is not found.
-   */
-  @ExceptionHandler(EntityNotFoundException.class)
-  public ProblemDetail handleNotFound(EntityNotFoundException ex) {
-    log.error("Entity not found: {}", ex.getMessage());
+  @ExceptionHandler(LmsException.class)
+  public ProblemDetail handleLmsException(LmsException ex) {
+    // Правило 6: Логирование (ID и динамика в конце)
+    log.error("LMS Error occurred with code: {}, args: {}", ex.getErrorCode(), ex.getArgs());
 
-    ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
+    // Используем стандартный ProblemDetail (RFC 7807)
+    final ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
         HttpStatus.NOT_FOUND,
-        ex.getMessage()
+        "Requested resource was not found" // Здесь может быть вызов MessageSource
     );
+
+    // Правило 8 и 9: Читаемость и отсутствие цепочек (Intermediate variables)
     problemDetail.setTitle("Entity Not Found");
-    problemDetail.setProperty(TIMESTAMP, LocalDateTime.now());
+    problemDetail.setProperty("errorCode", ex.getErrorCode());
+    problemDetail.setProperty("params", ex.getArgs());
+    problemDetail.setProperty("timestamp", LocalDateTime.now());
+
     return problemDetail;
   }
 
@@ -65,7 +70,7 @@ public class GlobalExceptionHandler {
    */
   @ExceptionHandler(Exception.class)
   public ProblemDetail handleGlobalException(Exception ex) {
-    log.error("Unexpected error occurred: ", ex);
+    log.error(ex.getMessage());
 
     ProblemDetail problemDetail = ProblemDetail.forStatusAndDetail(
         HttpStatus.INTERNAL_SERVER_ERROR,

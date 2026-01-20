@@ -1,6 +1,6 @@
 package com.github.denkaydunov.student.controller;
 
-import com.github.denkaydunov.student.model.StudentDTO;
+import com.github.denkaydunov.student.model.StudentDto;
 import com.github.denkaydunov.student.service.StudentService;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -23,22 +23,22 @@ public class StudentController {
   private final StudentService service;
 
   @GetMapping
-  public List<StudentDTO> getAll() {
+  public List<StudentDto> getAll() {
     return service.findAll();
   }
 
   @GetMapping("/{id}")
-  public StudentDTO getOne(@PathVariable UUID id) {
+  public StudentDto getOne(@PathVariable UUID id) {
     return service.findById(id);
   }
 
   @PostMapping
-  public StudentDTO create(@Valid @RequestBody StudentDTO dto) {
+  public StudentDto create(@Valid @RequestBody StudentDto dto) {
     return service.create(dto);
   }
 
   @PutMapping("/{id}")
-  public StudentDTO update(@PathVariable UUID id, @RequestBody StudentDTO dto) {
+  public StudentDto update(@PathVariable UUID id, @RequestBody StudentDto dto) {
     return service.update(id, dto);
   }
 
